@@ -1,0 +1,6 @@
+# Core Python dependencies
+pandas==2.2.2     # For optional data analysis or CSV handling (recommended)
+tabulate==0.9.0   # For pretty console tables (optional, improves display)
+
+# Standard library modules like csv, os, and collections
+# do NOT need to be listed — they come with Python by default
