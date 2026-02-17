@@ -37,11 +37,11 @@ class StudentManager:
             json.dump([s.to_dict() for s in self.students], file, indent=4)
     def add_student(self, student):
         if any(s.student_id == student.student_id for s in self.students):
-            print("❌ Student with this ID already exists.")
+            print(" Student with this ID already exists.")
         else:
             self.students.append(student)
             self.save_data()
-            print("✅ Student added successfully.")
+            print(" Student added successfully.")
     def view_students(self):
         if not self.students:
             print("No student records found.")
@@ -64,9 +64,9 @@ class StudentManager:
                 s.grade = kwargs.get("grade", s.grade)
                 s.email = kwargs.get("email", s.email)
                 self.save_data()
-                print("✅ Student updated successfully.")
+                print(" Student updated successfully.")
                 return
-        print("❌ Student not found.")
+        print(" Student not found.")
     def delete_student(self, student_id):
         for s in self.students:
             if s.student_id == student_id:
@@ -74,11 +74,11 @@ class StudentManager:
                 self.save_data()
                 print("🗑️ Student deleted successfully.")
                 return
-        print("❌ Student not found.")
+        print(" Student not found.")
     def export_to_csv(self, filename="students_export.csv"):
         """Export all student data to a CSV file."""
         if not self.students:
-            print("⚠️ No students to export.")
+            print(" No students to export.")
             return
 
         with open(filename, mode="w", newline="", encoding="utf-8") as file:
@@ -87,12 +87,12 @@ class StudentManager:
             for s in self.students:
                 writer.writerow([s.student_id, s.name, s.age, s.grade, s.email])
 
-        print(f"✅ All student records exported successfully to '{filename}'.")
+        print(f" All student records exported successfully to '{filename}'.")
 
     def view_statistics(self):
         """Display summary statistics of student data."""
         if not self.students:
-            print("⚠️ No student records found.")
+            print(" No student records found.")
             return
 
         total_students = len(self.students)
@@ -102,9 +102,9 @@ class StudentManager:
         grades = [s.grade for s in self.students]
         grade_distribution = Counter(grades)
 
-        print("\n===== 📊 Student Statistics =====")
-        print(f"👥 Total Students: {total_students}")
-        print(f"📈 Average Age: {avg_age:.2f}")
-        print("\n🎓 Grade Distribution:")
+        print("\n=====  Student Statistics =====")
+        print(f" Total Students: {total_students}")
+        print(f"Average Age: {avg_age:.2f}")
+        print("\n Grade Distribution:")
         for grade, count in grade_distribution.items():
             print(f"   {grade}: {count} student(s)")
